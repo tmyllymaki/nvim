@@ -510,6 +510,9 @@ do
   ---@field others table<string, vim.lsp.Config>
   local servers = {
     mason = {
+      -- TypeScript 7 native language server (`tsc --lsp`). Uses the project's
+      -- node_modules/.bin/tsc when it is 7.0+, otherwise this Mason install.
+      tsc = {},
       tailwindcss = {},
       pyright = {},
       rust_analyzer = {},
