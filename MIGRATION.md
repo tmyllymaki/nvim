@@ -85,12 +85,12 @@ vim.keymap.set(...)                    -- from each keys= entry
 - [ ] nvim-origami  - [ ] multicursors  - [ ] pipeline  - [ ] codediff
 - [ ] swift  - [ ] zen-mode  - [ ] mcphub  - [ ] likec4  - [ ] jj
 - [ ] typst-preview  - [ ] monaspace(enabled)  - [ ] smart-splits(disabled)
-- [ ] neoscroll(disabled)  - [ ] nvim-dbee(disabled)  - [ ] avante(disabled)
+- [ ] neoscroll(disabled)  - [ ] nvim-dbee(disabled)  - [x] avante (ACP, `<leader>i*`)
 - [ ] claude-code(disabled)  - [ ] codecompanion(disabled)  - [ ] toggleterm(disabled)
 - [ ] custom/lsp/roslyn
 
 ### Disabled plugins
-Files for genuinely-disabled plugins (`avante`, `claude-code`, `codecompanion`,
+Files for genuinely-disabled plugins (`claude-code`, `codecompanion`,
 `neoscroll`, `nvim-dbee`, `smart-splits`, `toggleterm`) are **left as their
 original `return {spec}` tables**. Under the new loader these are inert no-ops
 (requiring them returns a table; nothing is added/loaded). To re-enable one,

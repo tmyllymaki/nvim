@@ -206,7 +206,10 @@ do
           vim.notify('fff.nvim binary build failed:\n' .. tostring(err) .. "\nRun :lua require('fff.download').download_or_build_binary()", vim.log.levels.ERROR)
         end
       elseif name == 'avante.nvim' then
-        run_build(name, { 'make' }, ev.data.path)
+        -- Downloads prebuilt libraries (`make` builds from source and needs cargo).
+        run_build(name, { 'bash', 'build.sh' }, ev.data.path)
+        -- ACP adapter that lets avante drive the `claude` CLI.
+        run_build('claude-agent-acp', { 'npm', 'install', '-g', '@agentclientprotocol/claude-agent-acp@latest' }, ev.data.path)
       elseif name == 'pipeline.nvim' then
         run_build(name, { 'make' }, ev.data.path)
       elseif name == 'mcphub.nvim' then
@@ -291,6 +294,7 @@ do
       { '<leader>t', group = '[T]oggle' },
       { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } },
       { '<leader>n', group = '[N]otes' },
+      { '<leader>i', group = 'Avante', mode = { 'n', 'v' } },
       { 'gr', group = 'LSP Actions', mode = { 'n' } },
     },
   }
